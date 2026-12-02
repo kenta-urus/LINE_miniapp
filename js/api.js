@@ -4,14 +4,34 @@
 import { baseUrl } from "./config.js";
 import { showCard, showScreen } from "./card.js";
 
+//export async function fetchPatientInfo(userId) {
+//    const url = `${baseUrl}/patient?line_user_id=${userId}`;
+//    const res = await fetch(url);
+
+//    if (res.status === 404) return null;
+//    if (!res.ok) throw new Error("HTTP Error " + res.status);
+
+//    return await res.json();
+//}
 export async function fetchPatientInfo(userId) {
-    const url = `${baseUrl}/patient?line_user_id=${userId}`;
-    const res = await fetch(url);
+    const url = `${baseUrl}/patient?line_user_id=${encodeURIComponent(userId)}`;
 
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error("HTTP Error " + res.status);
+    try {
+        console.log("API URL:", url);
 
-    return await res.json();
+        const res = await fetch(url);
+
+        console.log("HTTP Status:", res.status);
+
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error("HTTP Error " + res.status);
+
+        return await res.json();
+
+    } catch (error) {
+        console.error("API通信エラー:", error);
+        throw error;
+    }
 }
 
 export async function handleUpdate(userId) {
