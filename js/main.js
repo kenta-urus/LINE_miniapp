@@ -46,7 +46,7 @@ async function initApp() {
 document.addEventListener("DOMContentLoaded", async () => {
 
     await initApp();
-
+    
     // ===== カード画面 =====
     document.getElementById("updateButton").onclick = () => handleUpdate(userId);
     document.getElementById("deleteButton").onclick = () => handleDeleteLocal();
